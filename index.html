@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Тренажер Past Simple — Уроки 1–3</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Sticker palette */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --primary-soft: #fde6f3;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-soft: #f0e8fa;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+      --on-error-container: #8f1d1d;
+
+      /* Semantic states */
+      --positive: #1f7a4c;
+      --positive-container: #dff5ea;
+      --on-positive-container: #145334;
+      --warning: #b85c00;
+      --warning-container: #fff0db;
+      --on-warning-container: #7a3b00;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Focus */
+      --focus: #c2207f;
+
+      /* Fonts (Cyrillic-first paired with Sticker DM Sans) */
+      --font-headline: 'Nunito', 'DM Sans', sans-serif;
+      --font-body: 'Nunito', 'DM Sans', sans-serif;
+      --font-label: 'Nunito', 'DM Sans', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.025rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.18);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.30);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.18);
+      --shadow-grape-deep: 0 10px 24px rgb(124 82 170 / 0.28);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
+      --shadow-hud: 0 6px 24px rgb(124 82 170 / 0.16);
+      --pop-scale: scale(1.025);
+      --lift: translateY(-3px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Sticky Top HUD Bar (not <header> so base reset stays respected) */
+    .hud-wrap {
+      position: sticky;
+      top: var(--space-sm);
+      z-index: 40;
+      padding: 0 var(--space-lg);
+      max-width: 1080px;
+      margin: var(--space-sm) auto 0;
+    }
+
+    .hud-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-hud);
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .hud-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+
+    .hud-metrics {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      flex: 1 1 auto;
+      justify-content: flex-end;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 900;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      min-height: 38px;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .score-pill.pop {
+      transform: scale(1.08);
+    }
+
+    .progress-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 140px;
+      flex: 0 1 200px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-ghost.armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Static Hero Header */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-sub {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 58ch;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mini-stat {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .mini-stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .mini-stat-value {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .mini-stat-value.accent {
+      color: var(--primary);
+    }
+
+    /* Segmented Tabs */
+    .tabs-bar {
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xs);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .tab-count {
+      font-size: var(--label-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .tab-btn.active .tab-count {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Section Header / Anti-cheating short reminder */
+    .section-reminder {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .section-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+    .section-pill.bonus {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    /* Task Cards Grid */
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .task-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .task-card:nth-child(3n+2) {
+      box-shadow: var(--shadow-sky);
+    }
+    .task-card:nth-child(3n+3) {
+      box-shadow: var(--shadow-grape);
+    }
+
+    .task-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .task-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 800;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .task-status-badge {
+      font-size: var(--label-size);
+      font-weight: 800;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .task-status-badge.pts-10 {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .task-status-badge.pts-5 {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .task-status-badge.pts-0 {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .task-status-badge.retry {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .prompt-text {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .blank-chip {
+      display: inline-block;
+      min-width: 72px;
+      text-align: center;
+      padding: 1px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--primary);
+      font-weight: 800;
+      border: 2px dashed var(--outline);
+      vertical-align: baseline;
+    }
+    .blank-chip.filled-ok {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-style: solid;
+      border-color: var(--positive);
+    }
+    .blank-chip.filled-fail {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-style: solid;
+      border-color: var(--error);
+    }
+
+    /* Dialogue box */
+    .dialogue-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .dialogue-line {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .speaker-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      font-weight: 900;
+      font-size: var(--label-size);
+      flex-shrink: 0;
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .dialogue-line.line-b .speaker-tag {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .dialogue-utterance {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      padding-top: 2px;
+    }
+
+    /* Option buttons */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: auto;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 900;
+      font-size: var(--label-size);
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+    .option-btn.is-correct .opt-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+      opacity: 0.85;
+    }
+    .option-btn.is-wrong .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Exercise 4 Input Controls */
+    .cue-pill {
+      display: inline-block;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: var(--label-size);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      margin-left: var(--space-xs);
+    }
+
+    .write-form {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-end;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .field-group {
+      flex: 1 1 200px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      transition: box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+    .text-input:disabled {
+      opacity: 0.78;
+    }
+
+    /* Feedback banner inside card */
+    .feedback-msg {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .feedback-msg.ok {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .feedback-msg.warn {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .feedback-msg.err {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Bonus Section */
+    .bonus-hints {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .hint-chip {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+    }
+
+    .bonus-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      resize: vertical;
+    }
+    .bonus-textarea:focus {
+      outline: none;
+      border-color: var(--secondary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .bonus-done-btn {
+      align-self: flex-start;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 2px solid var(--outline-variant);
+    }
+    .bonus-done-btn.is-done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .summary-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .summary-bar-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Bottom Navigation */
+    .tab-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .hud-wrap { padding: 0 var(--space-sm); }
+      .hud-bar { padding: var(--space-sm) var(--space-md); }
+      .page-grid { padding: var(--space-sm) var(--space-sm) var(--space-xl); }
+      .hero-panel { grid-template-columns: 1fr; padding: var(--space-lg); }
+      .tasks-grid { grid-template-columns: 1fr; }
+      .tab-btn { font-size: 0.85rem; padding: var(--space-xs) var(--space-sm); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky HUD Panel -->
+  <div class="hud-wrap">
+    <nav class="hud-bar" aria-label="Панель прогресу">
+      <div class="hud-brand">
+        <span class="hud-title">Past Simple · Уроки 1–3</span>
+        <span id="hud-rank" class="rank-badge">🌱 Стартуємо</span>
+      </div>
+      <div class="hud-metrics">
+        <div id="hud-score-pill" class="score-pill" aria-live="polite">
+          <span aria-hidden="true">⭐</span>
+          <span id="hud-score">0</span> / 320
+        </div>
+        <div class="progress-block">
+          <div class="progress-meta">
+            <span>Прогрес</span>
+            <span id="hud-progress-label">0 / 32</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0" id="hud-progress-track">
+            <div id="hud-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" id="reset-btn" class="btn btn-ghost" onclick="handleResetClick(this)">
+          Почати спочатку
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="page-grid">
+    <!-- Static Header -->
+    <header class="hero-panel">
+      <div>
+        <span class="hero-kicker">Інтерактивний тренажер · Уроки 1–3</span>
+        <h1 class="display">Тренуй <em>Past Simple</em> на практиці</h1>
+        <p class="hero-sub">
+          Чотири оцінювані вправи по 8 завдань (до 320 балів) та бонусна мовна практика без балів. У тестах і письмі маєш 2 спроби: з 1-ї — +10 б., з 2-ї — +5 б.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="mini-stat">
+          <span class="mini-stat-label">Набрано балів</span>
+          <span id="hero-score" class="mini-stat-value accent">0 / 320</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-label">Виконано завдань</span>
+          <span id="hero-done" class="mini-stat-value">0 / 32</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-label">З 1-ї спроби</span>
+          <span id="hero-first-try" class="mini-stat-value">0</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-label">Бонус (усно)</span>
+          <span id="hero-bonus" class="mini-stat-value">0 / 4</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Summary Banner (visible when all 32 graded tasks are complete) -->
+    <section id="summary-section" class="summary-card hidden" aria-live="polite">
+      <div>
+        <span class="section-pill">Фініш! Усі 32 завдання виконано</span>
+        <h2 id="summary-headline" class="section-title" style="margin-top: var(--space-sm);"></h2>
+        <p id="summary-sub" class="section-desc"></p>
+      </div>
+      <div id="summary-bars" class="summary-bars"></div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-bar" role="tablist" aria-label="Вправи тренажера">
+      <button type="button" role="tab" class="tab-btn active" id="tab-btn-1" aria-selected="true" onclick="switchTab(1)">
+        <span aria-hidden="true">🧩</span> Лексика <span id="tab-count-1" class="tab-count">0/8</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-btn-2" aria-selected="false" onclick="switchTab(2)">
+        <span aria-hidden="true">💬</span> Діалоги <span id="tab-count-2" class="tab-count">0/8</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-btn-3" aria-selected="false" onclick="switchTab(3)">
+        <span aria-hidden="true">⚡</span> Граматика A/B <span id="tab-count-3" class="tab-count">0/8</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-btn-4" aria-selected="false" onclick="switchTab(4)">
+        <span aria-hidden="true">✍️</span> Напиши сам <span id="tab-count-4" class="tab-count">0/8</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-btn-5" aria-selected="false" onclick="switchTab(5)">
+        <span aria-hidden="true">🗣️</span> Практика в житті <span id="tab-count-5" class="tab-count">0/4</span>
+      </button>
+    </div>
+
+    <!-- Exercise 1 Panel -->
+    <section id="panel-1" role="tabpanel" aria-labelledby="tab-btn-1">
+      <div class="section-reminder">
+        <div>
+          <h2 class="section-title">🧩 Вправа 1. Лексика в реченнях</h2>
+          <p class="section-desc">
+            Тренуємо слова з Уроків 1–3 у живих ситуаціях. Обери варіант, який найкраще доповнює речення за змістом.
+          </p>
+        </div>
+        <span id="ex1-score-pill" class="section-pill">0 / 80 б.</span>
+      </div>
+      <div id="grid-1" class="tasks-grid"></div>
+      <div class="tab-footer">
+        <span></span>
+        <button type="button" class="btn btn-primary" onclick="switchTab(2)">Далі →</button>
+      </div>
+    </section>
+
+    <!-- Exercise 2 Panel -->
+    <section id="panel-2" role="tabpanel" aria-labelledby="tab-btn-2" class="hidden">
+      <div class="section-reminder">
+        <div>
+          <h2 class="section-title">💬 Вправа 2. Життєві мінідіалоги</h2>
+          <p class="section-desc">
+            Тренуємо швидкі відповіді у минулому часі. Прочитай запитання А та обери природну й правильну репліку Б.
+          </p>
+        </div>
+        <span id="ex2-score-pill" class="section-pill">0 / 80 б.</span>
+      </div>
+      <div id="grid-2" class="tasks-grid"></div>
+      <div class="tab-footer">
+        <button type="button" class="btn btn-ghost" onclick="switchTab(1)">← Назад</button>
+        <button type="button" class="btn btn-primary" onclick="switchTab(3)">Далі →</button>
+      </div>
+    </section>
+
+    <!-- Exercise 3 Panel -->
+    <section id="panel-3" role="tabpanel" aria-labelledby="tab-btn-3" class="hidden">
+      <div class="section-reminder">
+        <div>
+          <h2 class="section-title">⚡ Вправа 3. Граматичний вибір A/B</h2>
+          <p class="section-desc">
+            Тренуємо правильні форми Past Simple (ствердження, заперечення, запитання та дієслово be). Обери єдине граматично правильне речення.
+          </p>
+        </div>
+        <span id="ex3-score-pill" class="section-pill">0 / 80 б.</span>
+      </div>
+      <div id="grid-3" class="tasks-grid"></div>
+      <div class="tab-footer">
+        <button type="button" class="btn btn-ghost" onclick="switchTab(2)">← Назад</button>
+        <button type="button" class="btn btn-primary" onclick="switchTab(4)">Далі →</button>
+      </div>
+    </section>
+
+    <!-- Exercise 4 Panel -->
+    <section id="panel-4" role="tabpanel" aria-labelledby="tab-btn-4" class="hidden">
+      <div class="section-reminder">
+        <div>
+          <h2 class="section-title">✍️ Вправа 4. Напиши сам</h2>
+          <p class="section-desc">
+            Тренуємо самостійний запис правильних і неправильних дієслів у Past Simple. Впиши форму за підказкою в дужках (повні й скорочені форми приймаються).
+          </p>
+        </div>
+        <span id="ex4-score-pill" class="section-pill">0 / 80 б.</span>
+      </div>
+      <div id="grid-4" class="tasks-grid"></div>
+      <div class="tab-footer">
+        <button type="button" class="btn btn-ghost" onclick="switchTab(3)">← Назад</button>
+        <button type="button" class="btn btn-primary" onclick="switchTab(5)">Далі →</button>
+      </div>
+    </section>
+
+    <!-- Bonus Panel -->
+    <section id="panel-5" role="tabpanel" aria-labelledby="tab-btn-5" class="hidden">
+      <div class="section-reminder">
+        <div>
+          <h2 class="section-title">🗣️ Бонус. Практика в житті</h2>
+          <p class="section-desc">
+            Проговори кожну ситуацію вголос або склади коротку історію англійською, використовуючи слова-підказки з Уроків 1–3. Цей блок без балів — для впевненості у мовленні.
+          </p>
+        </div>
+        <span class="section-pill bonus">Без балів · Вільна практика</span>
+      </div>
+      <div id="grid-5" class="tasks-grid"></div>
+      <div class="tab-footer">
+        <button type="button" class="btn btn-ghost" onclick="switchTab(4)">← Назад</button>
+        <button type="button" class="btn btn-secondary" onclick="switchTab(1)">До 1-ї вправи</button>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA: Strictly whitelisted to Lessons 1–3 (04 Did + 05 Irregulars)
+    // =========================================================================
+
+    const EX1_DATA = [
+      {
+        id: `ex1_1`,
+        sentence: `I asked my grandma for ___ because I did not want to make a mistake.`,
+        correct: `advice`,
+        options: [`advice`, `news`, `work`]
+      },
+      {
+        id: `ex1_2`,
+        sentence: `My ___ hurt a lot yesterday because I bumped it on the low ceiling.`,
+        correct: `head`,
+        options: [`head`, `finger`, `thumb`]
+      },
+      {
+        id: `ex1_3`,
+        sentence: `I had my ticket for the trip and came to the ___ in time.`,
+        correct: `station`,
+        options: [`station`, `factory`, `park`]
+      },
+      {
+        id: `ex1_4`,
+        sentence: `Yesterday the teacher talked about the ___ to the mountains.`,
+        correct: `excursion`,
+        options: [`excursion`, `mistake`, `news`]
+      },
+      {
+        id: `ex1_5`,
+        sentence: `Tom did not learn the French words, so he made a ___ in his work.`,
+        correct: `mistake`,
+        options: [`mistake`, `sound`, `trip`]
+      },
+      {
+        id: `ex1_6`,
+        sentence: `I had a wound on my ___ because I cut it with a knife when I fried eggs.`,
+        correct: `finger`,
+        options: [`finger`, `head`, `leg`]
+      },
+      {
+        id: `ex1_7`,
+        sentence: `Last week I read a French ___ about a trip to London.`,
+        correct: `novel`,
+        options: [`novel`, `ticket`, `excursion`]
+      },
+      {
+        id: `ex1_8`,
+        sentence: `Tom needed a ___ for the trip to the mountains, so his grandma made one for him.`,
+        correct: `sweater`,
+        options: [`sweater`, `ticket`, `knife`]
+      }
+    ];
+
+    const EX2_DATA = [
+      {
+        id: `ex2_1`,
+        lineA: `Why did you come home so late yesterday?`,
+        lineB: `Because ___.`,
+        correct: `I went to the station to meet my grandma`,
+        options: [
+          `I went to the station to meet my grandma`,
+          `I fried eggs in the morning`,
+          `I liked that French novel`
+        ]
+      },
+      {
+        id: `ex2_2`,
+        lineA: `Why did you leave the hotel yesterday?`,
+        lineB: `Because ___.`,
+        correct: `we wanted to be at the station in time`,
+        options: [
+          `we wanted to be at the station in time`,
+          `we knitted a sweater yesterday`,
+          `we read a novel on Sunday`
+        ]
+      },
+      {
+        id: `ex2_3`,
+        lineA: `Why did you answer the door?`,
+        lineB: `Because ___.`,
+        correct: `I heard a strange sound`,
+        options: [
+          `I heard a strange sound`,
+          `I read a French novel`,
+          `I washed my sweater`
+        ]
+      },
+      {
+        id: `ex2_4`,
+        lineA: `Why did your finger hurt yesterday?`,
+        lineB: `Because ___.`,
+        correct: `I cut it with a knife when I fried eggs`,
+        options: [
+          `I cut it with a knife when I fried eggs`,
+          `I took my sweater to the station`,
+          `I climbed a mountain last Sunday`
+        ]
+      },
+      {
+        id: `ex2_5`,
+        lineA: `Why didn't Tom go on the excursion on Saturday?`,
+        lineB: `Because ___.`,
+        correct: `he had a lot of work`,
+        options: [
+          `he had a lot of work`,
+          `he took off his sweater at home`,
+          `he read a novel last week`
+        ]
+      },
+      {
+        id: `ex2_6`,
+        lineA: `Why didn't Tom want that house?`,
+        lineB: `Because ___.`,
+        correct: `it cost a fortune`,
+        options: [
+          `it cost a fortune`,
+          `we read a French novel`,
+          `he went for a walk in the park`
+        ]
+      },
+      {
+        id: `ex2_7`,
+        lineA: `Were your friends at the park yesterday?`,
+        lineB: `No, ___.`,
+        correct: `they weren't; they went to the hotel`,
+        options: [
+          `they weren't; they went to the hotel`,
+          `they wasn't; they went to the hotel`,
+          `they didn't; they went to the hotel`
+        ]
+      },
+      {
+        id: `ex2_8`,
+        lineA: `Did Mark beat you at tennis yesterday?`,
+        lineB: `Yes, ___.`,
+        correct: `he beat me, and everybody clapped`,
+        options: [
+          `he beat me, and everybody clapped`,
+          `he beated me, and everybody clapped`,
+          `he beats me yesterday, and everybody clapped`
+        ]
+      }
+    ];
+
+    const EX3_DATA = [
+      {
+        id: `ex3_1`,
+        correct: `She didn't see her friends yesterday.`,
+        options: [
+          `She didn't see her friends yesterday.`,
+          `She didn't saw her friends yesterday.`
+        ]
+      },
+      {
+        id: `ex3_2`,
+        correct: `Did they come to the station in time?`,
+        options: [
+          `Did they come to the station in time?`,
+          `Did they came to the station in time?`
+        ]
+      },
+      {
+        id: `ex3_3`,
+        correct: `We weren't at the hotel last Sunday.`,
+        options: [
+          `We weren't at the hotel last Sunday.`,
+          `We didn't be at the hotel last Sunday.`
+        ]
+      },
+      {
+        id: `ex3_4`,
+        correct: `Was your grandma at home yesterday?`,
+        options: [
+          `Was your grandma at home yesterday?`,
+          `Did your grandma be at home yesterday?`
+        ]
+      },
+      {
+        id: `ex3_5`,
+        correct: `This house cost a lot two years ago.`,
+        options: [
+          `This house cost a lot two years ago.`,
+          `This house costed a lot two years ago.`
+        ]
+      },
+      {
+        id: `ex3_6`,
+        correct: `Sara took my advice and went for a walk.`,
+        options: [
+          `Sara took my advice and went for a walk.`,
+          `Sara taked my advice and went for a walk.`
+        ]
+      },
+      {
+        id: `ex3_7`,
+        correct: `They carried the things to the hotel.`,
+        options: [
+          `They carried the things to the hotel.`,
+          `They carryed the things to the hotel.`
+        ]
+      },
+      {
+        id: `ex3_8`,
+        correct: `I never climbed trees in my childhood.`,
+        options: [
+          `I never climbed trees in my childhood.`,
+          `I never climb trees in my childhood.`
+        ]
+      }
+    ];
+
+    const EX4_DATA = [
+      {
+        id: `ex4_1`,
+        sentence: `My sister ___ to London last Sunday.`,
+        cue: `go`,
+        answers: [`went`],
+        displayAnswer: `went`
+      },
+      {
+        id: `ex4_2`,
+        sentence: `We ___ a strange sound at the door yesterday.`,
+        cue: `hear`,
+        answers: [`heard`],
+        displayAnswer: `heard`
+      },
+      {
+        id: `ex4_3`,
+        sentence: `He ___ his work yesterday because he went to the park.`,
+        cue: `not finish`,
+        answers: [`didn't finish`, `did not finish`],
+        displayAnswer: `didn't finish / did not finish`
+      },
+      {
+        id: `ex4_4`,
+        sentence: `___ your friends at the station yesterday?`,
+        cue: `be`,
+        answers: [`were`],
+        displayAnswer: `Were`
+      },
+      {
+        id: `ex4_5`,
+        sentence: `She ___ her head on the low ceiling a week ago.`,
+        cue: `hit`,
+        answers: [`hit`],
+        displayAnswer: `hit`
+      },
+      {
+        id: `ex4_6`,
+        sentence: `I ___ at the hotel last Sunday; I was at home.`,
+        cue: `not be`,
+        answers: [`wasn't`, `was not`],
+        displayAnswer: `wasn't / was not`
+      },
+      {
+        id: `ex4_7`,
+        sentence: `They ___ anything to us about the news.`,
+        cue: `not say`,
+        answers: [`didn't say`, `did not say`],
+        displayAnswer: `didn't say / did not say`
+      },
+      {
+        id: `ex4_8`,
+        sentence: `Jim ___ a big mistake in his work, so he asked for advice.`,
+        cue: `make`,
+        answers: [`made`],
+        displayAnswer: `made`
+      }
+    ];
+
+    const BONUS_DATA = [
+      {
+        id: `bonus_1`,
+        title: `Ситуація 1. Поїздка та вокзал`,
+        prompt: `Розкажи другу, як учора ти прийшов на вокзал вчасно, зустрів бабусю та поїхав із нею до готелю.`,
+        hints: [`station`, `in time`, `grandma`, `hotel`]
+      },
+      {
+        id: `bonus_2`,
+        title: `Ситуація 2. Пригода на кухні`,
+        prompt: `Поясни, як ти смажив яйця, випадково порізав палець ножем і що потім боліло.`,
+        hints: [`fried`, `knife`, `finger`, `hurt`]
+      },
+      {
+        id: `bonus_3`,
+        title: `Ситуація 3. Екскурсія в гори`,
+        prompt: `Поділися враженнями про минулу суботу: ти їздив на екскурсію в гори, вдягнув светр і багато побачив.`,
+        hints: [`excursion`, `mountain`, `sweater`, `saw`]
+      },
+      {
+        id: `bonus_4`,
+        title: `Ситуація 4. Вечір із книгою`,
+        prompt: `Розкажи, що вчора ти читав роман, почув дивний звук біля дверей і попросив поради.`,
+        hints: [`novel`, `heard`, `sound`, `advice`]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function createInitialState() {
+      const orders = {};
+      EX1_DATA.forEach(function (q) { orders[q.id] = shuffleArray(q.options); });
+      EX2_DATA.forEach(function (q) { orders[q.id] = shuffleArray(q.options); });
+      EX3_DATA.forEach(function (q) { orders[q.id] = shuffleArray(q.options); });
+
+      return {
+        activeTab: 1,
+        orders: orders,
+        mcqProgress: {}, // id -> { attempts: number, wrongChosen: string[], done: boolean, points: number, chosenCorrect: boolean }
+        writeProgress: {}, // id -> { attempts: number, done: boolean, points: number, lastInput: string }
+        bonusProgress: {} // id -> { done: boolean, note: string }
+      };
+    }
+
+    let appState = createInitialState();
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object' && saved.orders) {
+            appState = {
+              activeTab: typeof saved.activeTab === 'number' ? saved.activeTab : 1,
+              orders: saved.orders || createInitialState().orders,
+              mcqProgress: saved.mcqProgress || {},
+              writeProgress: saved.writeProgress || {},
+              bonusProgress: saved.bonusProgress || {}
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback to initial state if API unavailable
+      }
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors silently
+      }
+    }
+
+    // =========================================================================
+    // SCORING & RANKING HELPERS
+    // =========================================================================
+
+    function computeStats() {
+      let totalScore = 0;
+      let totalDone = 0;
+      let firstTryCount = 0;
+      const byEx = {
+        1: { score: 0, done: 0 },
+        2: { score: 0, done: 0 },
+        3: { score: 0, done: 0 },
+        4: { score: 0, done: 0 }
+      };
+
+      EX1_DATA.forEach(function (q) {
+        const p = appState.mcqProgress[q.id];
+        if (p && p.done) {
+          byEx[1].done += 1;
+          byEx[1].score += p.points;
+          totalDone += 1;
+          totalScore += p.points;
+          if (p.points === 10) firstTryCount += 1;
+        }
+      });
+
+      EX2_DATA.forEach(function (q) {
+        const p = appState.mcqProgress[q.id];
+        if (p && p.done) {
+          byEx[2].done += 1;
+          byEx[2].score += p.points;
+          totalDone += 1;
+          totalScore += p.points;
+          if (p.points === 10) firstTryCount += 1;
+        }
+      });
+
+      EX3_DATA.forEach(function (q) {
+        const p = appState.mcqProgress[q.id];
+        if (p && p.done) {
+          byEx[3].done += 1;
+          byEx[3].score += p.points;
+          totalDone += 1;
+          totalScore += p.points;
+          if (p.points === 10) firstTryCount += 1;
+        }
+      });
+
+      EX4_DATA.forEach(function (q) {
+        const p = appState.writeProgress[q.id];
+        if (p && p.done) {
+          byEx[4].done += 1;
+          byEx[4].score += p.points;
+          totalDone += 1;
+          totalScore += p.points;
+          if (p.points === 10) firstTryCount += 1;
+        }
+      });
+
+      let bonusDone = 0;
+      BONUS_DATA.forEach(function (b) {
+        const bp = appState.bonusProgress[b.id];
+        if (bp && bp.done) bonusDone += 1;
+      });
+
+      return { totalScore, totalDone, firstTryCount, byEx, bonusDone };
+    }
+
+    function getRankLabel(score) {
+      if (score >= 300) return `🏆 Чемпіон Уроків 1–3`;
+      if (score >= 240) return `🔥 Майже максимум!`;
+      if (score >= 160) return `⚡ Знавець Past Simple`;
+      if (score >= 80) return `🧭 Впевнений крок`;
+      return `🌱 Стартуємо`;
+    }
+
+    function updateHud(animateScore) {
+      const stats = computeStats();
+
+      const hudScore = document.getElementById('hud-score');
+      const hudRank = document.getElementById('hud-rank');
+      const hudProgressLabel = document.getElementById('hud-progress-label');
+      const hudProgressFill = document.getElementById('hud-progress-fill');
+      const hudProgressTrack = document.getElementById('hud-progress-track');
+      const hudScorePill = document.getElementById('hud-score-pill');
+
+      if (hudScore) hudScore.textContent = String(stats.totalScore);
+      if (hudRank) hudRank.textContent = getRankLabel(stats.totalScore);
+      if (hudProgressLabel) hudProgressLabel.textContent = `${stats.totalDone} / 32`;
+      if (hudProgressFill) hudProgressFill.style.width = `${Math.round((stats.totalDone / 32) * 100)}%`;
+      if (hudProgressTrack) hudProgressTrack.setAttribute('aria-valuenow', String(stats.totalDone));
+
+      if (animateScore && hudScorePill) {
+        hudScorePill.classList.remove('pop');
+        void hudScorePill.offsetWidth;
+        hudScorePill.classList.add('pop');
+      }
+
+      const heroScore = document.getElementById('hero-score');
+      const heroDone = document.getElementById('hero-done');
+      const heroFirst = document.getElementById('hero-first-try');
+      const heroBonus = document.getElementById('hero-bonus');
+
+      if (heroScore) heroScore.textContent = `${stats.totalScore} / 320`;
+      if (heroDone) heroDone.textContent = `${stats.totalDone} / 32`;
+      if (heroFirst) heroFirst.textContent = String(stats.firstTryCount);
+      if (heroBonus) heroBonus.textContent = `${stats.bonusDone} / 4`;
+
+      for (let i = 1; i <= 4; i++) {
+        const tc = document.getElementById(`tab-count-${i}`);
+        if (tc) {
+          tc.textContent = stats.byEx[i].done === 8 ? `✓ 8/8` : `${stats.byEx[i].done}/8`;
+        }
+        const sp = document.getElementById(`ex${i}-score-pill`);
+        if (sp) sp.textContent = `${stats.byEx[i].score} / 80 б.`;
+      }
+
+      const tc5 = document.getElementById('tab-count-5');
+      if (tc5) tc5.textContent = `${stats.bonusDone}/4`;
+
+      renderSummary(stats);
+    }
+
+    function renderSummary(stats) {
+      const section = document.getElementById('summary-section');
+      const headline = document.getElementById('summary-headline');
+      const sub = document.getElementById('summary-sub');
+      const bars = document.getElementById('summary-bars');
+      if (!section || !headline || !sub || !bars) return;
+
+      if (stats.totalDone < 32) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      headline.textContent = `Твій результат: ${stats.totalScore} із 320 балів — ${getRankLabel(stats.totalScore)}`;
+      sub.textContent = `Із першої спроби ти розв'язав(ла) ${stats.firstTryCount} із 32 завдань. Нижче — підсумок за кожною вправою.`;
+
+      const labels = [
+        { idx: 1, title: `🧩 Лексика` },
+        { idx: 2, title: `💬 Діалоги` },
+        { idx: 3, title: `⚡ Граматика A/B` },
+        { idx: 4, title: `✍️ Напиши сам` }
+      ];
+
+      bars.innerHTML = '';
+      labels.forEach(function (item) {
+        const sc = stats.byEx[item.idx].score;
+        const pct = Math.round((sc / 80) * 100);
+        const box = document.createElement('div');
+        box.className = 'summary-bar-item';
+        box.innerHTML = `
+          <div class="progress-meta">
+            <span>${item.title}</span>
+            <span>${sc} / 80</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%;"></div>
+          </div>
+        `;
+        bars.appendChild(box);
+      });
+    }
+
+    // =========================================================================
+    // TAB SWITCHING & RESET
+    // =========================================================================
+
+    function switchTab(tabNum) {
+      appState.activeTab = tabNum;
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`tab-btn-${i}`);
+        const panel = document.getElementById(`panel-${i}`);
+        const isActive = i === tabNum;
+        if (btn) {
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+        if (panel) {
+          panel.classList.toggle('hidden', !isActive);
+        }
+      }
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let resetTimer = null;
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('armed');
+        btn.textContent = `Точно скинути?`;
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          btn.dataset.armed = 'false';
+          btn.classList.remove('armed');
+          btn.textContent = `Почати спочатку`;
+        }, 3200);
+        return;
+      }
+
+      if (resetTimer) clearTimeout(resetTimer);
+      btn.dataset.armed = 'false';
+      btn.classList.remove('armed');
+      btn.textContent = `Почати спочатку`;
+
+      appState = createInitialState();
+      renderAllExercises();
+      switchTab(1);
+      updateHud(false);
+      saveState();
+    }
+
+    // =========================================================================
+    // RENDERING & INTERACTIONS: EX 1, 2, 3 (MCQ 2-ATTEMPT SYSTEM)
+    // =========================================================================
+
+    function formatSentenceWithBlank(sentence, p, correctWord) {
+      const parts = sentence.split('___');
+      if (parts.length !== 2) return escapeHtml(sentence);
+      let chipClass = 'blank-chip';
+      let chipText = `___`;
+      if (p && p.done) {
+        if (p.chosenCorrect) {
+          chipClass += ' filled-ok';
+          chipText = correctWord;
+        } else {
+          chipClass += ' filled-fail';
+          chipText = correctWord;
+        }
+      }
+      return `${escapeHtml(parts[0])}<span class="${chipClass}">${escapeHtml(chipText)}</span>${escapeHtml(parts[1])}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderMcqGrid(gridId, dataset, mode) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const letters = [`A`, `B`, `C`];
+
+      dataset.forEach(function (q, index) {
+        const p = appState.mcqProgress[q.id] || {
+          attempts: 0,
+          wrongChosen: [],
+          done: false,
+          points: 0,
+          chosenCorrect: false
+        };
+        const options = appState.orders[q.id] || q.options;
+
+        const card = document.createElement('article');
+        card.className = 'task-card';
+        card.id = `card-${q.id}`;
+
+        // Status badge
+        let badgeHtml = '';
+        if (p.done) {
+          if (p.points === 10) {
+            badgeHtml = `<span class="task-status-badge pts-10">+10 б.</span>`;
+          } else if (p.points === 5) {
+            badgeHtml = `<span class="task-status-badge pts-5">+5 б.</span>`;
+          } else {
+            badgeHtml = `<span class="task-status-badge pts-0">0 б.</span>`;
+          }
+        } else if (p.attempts === 1) {
+          badgeHtml = `<span class="task-status-badge retry">Спроба 2 з 2</span>`;
+        }
+
+        let bodyHtml = '';
+        if (mode === 'sentence') {
+          bodyHtml = `<p class="prompt-text">${formatSentenceWithBlank(q.sentence, p, q.correct)}</p>`;
+        } else if (mode === 'dialogue') {
+          bodyHtml = `
+            <div class="dialogue-box">
+              <div class="dialogue-line">
+                <span class="speaker-tag">А</span>
+                <p class="dialogue-utterance">${escapeHtml(q.lineA)}</p>
+              </div>
+              <div class="dialogue-line line-b">
+                <span class="speaker-tag">Б</span>
+                <p class="dialogue-utterance">${formatSentenceWithBlank(q.lineB, p, q.correct)}</p>
+              </div>
+            </div>
+          `;
+        } else if (mode === 'grammar') {
+          bodyHtml = `<p class="prompt-text">Обери правильне речення:</p>`;
+        }
+
+        let optionsHtml = '<div class="options-list">';
+        options.forEach(function (opt, optIdx) {
+          let cls = 'option-btn';
+          const isWrong = p.wrongChosen.indexOf(opt) !== -1;
+          const isCorrectOpt = opt === q.correct;
+
+          if (p.done) {
+            if (isCorrectOpt) {
+              cls += ' is-correct';
+            } else if (isWrong) {
+              cls += ' is-wrong';
+            }
+          } else if (isWrong) {
+            cls += ' is-wrong';
+          }
+
+          const disabledAttr = (p.done || isWrong) ? 'disabled' : '';
+          optionsHtml += `
+            <button type="button" class="${cls}" ${disabledAttr} onclick="handleMcqChoice('${q.id}', ${optIdx}, ${mode === 'sentence' ? 1 : mode === 'dialogue' ? 2 : 3})">
+              <span class="opt-letter">${letters[optIdx] || optIdx + 1}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `;
+        });
+        optionsHtml += '</div>';
+
+        let feedbackHtml = '';
+        if (p.done) {
+          if (p.points === 10) {
+            feedbackHtml = `<div class="feedback-msg ok">✨ Чудово! +10 балів (з 1-ї спроби).</div>`;
+          } else if (p.points === 5) {
+            feedbackHtml = `<div class="feedback-msg warn">👍 Вірно з 2-ї спроби! +5 балів.</div>`;
+          } else {
+            feedbackHtml = `<div class="feedback-msg err">0 балів. Правильна відповідь: «${escapeHtml(q.correct)}».</div>`;
+          }
+        } else if (p.attempts === 1) {
+          feedbackHtml = `<div class="feedback-msg warn">Не зовсім так. Залишилась 1 спроба (на +5 балів).</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="task-head">
+            <span class="task-num">${index + 1} / 8</span>
+            ${badgeHtml}
+          </div>
+          ${bodyHtml}
+          ${optionsHtml}
+          ${feedbackHtml}
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function handleMcqChoice(qId, optIdx, exNum) {
+      const dataset = exNum === 1 ? EX1_DATA : exNum === 2 ? EX2_DATA : EX3_DATA;
+      const q = dataset.find(function (item) { return item.id === qId; });
+      if (!q) return;
+
+      const options = appState.orders[qId] || q.options;
+      const chosen = options[optIdx];
+      if (typeof chosen !== 'string') return;
+
+      const prev = appState.mcqProgress[qId] || {
+        attempts: 0,
+        wrongChosen: [],
+        done: false,
+        points: 0,
+        chosenCorrect: false
+      };
+      if (prev.done || prev.wrongChosen.indexOf(chosen) !== -1) return;
+
+      const nextAttempts = prev.attempts + 1;
+      const isRight = chosen === q.correct;
+
+      if (isRight) {
+        const pts = nextAttempts === 1 ? 10 : 5;
+        appState.mcqProgress[qId] = {
+          attempts: nextAttempts,
+          wrongChosen: prev.wrongChosen.slice(),
+          done: true,
+          points: pts,
+          chosenCorrect: true
+        };
+      } else if (nextAttempts >= 2) {
+        const wrongList = prev.wrongChosen.slice();
+        wrongList.push(chosen);
+        appState.mcqProgress[qId] = {
+          attempts: nextAttempts,
+          wrongChosen: wrongList,
+          done: true,
+          points: 0,
+          chosenCorrect: false
+        };
+      } else {
+        const wrongList = prev.wrongChosen.slice();
+        wrongList.push(chosen);
+        appState.mcqProgress[qId] = {
+          attempts: nextAttempts,
+          wrongChosen: wrongList,
+          done: false,
+          points: 0,
+          chosenCorrect: false
+        };
+      }
+
+      const mode = exNum === 1 ? 'sentence' : exNum === 2 ? 'dialogue' : 'grammar';
+      renderMcqGrid(`grid-${exNum}`, dataset, mode);
+      updateHud(isRight);
+      saveState();
+    }
+
+    // =========================================================================
+    // RENDERING & INTERACTIONS: EX 4 (WRITE IT YOURSELF)
+    // =========================================================================
+
+    function normalizeAnswer(raw) {
+      return String(raw)
+        .toLowerCase()
+        .replace(/[’‘`]/g, `'`)
+        .trim()
+        .replace(/\s+/g, ' ')
+        .replace(/[.!?]+$/g, '')
+        .trim();
+    }
+
+    function renderEx4() {
+      const grid = document.getElementById('grid-4');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      EX4_DATA.forEach(function (q, index) {
+        const p = appState.writeProgress[q.id] || {
+          attempts: 0,
+          done: false,
+          points: 0,
+          lastInput: ''
+        };
+
+        const card = document.createElement('article');
+        card.className = 'task-card';
+        card.id = `card-${q.id}`;
+
+        let badgeHtml = '';
+        if (p.done) {
+          if (p.points === 10) badgeHtml = `<span class="task-status-badge pts-10">+10 б.</span>`;
+          else if (p.points === 5) badgeHtml = `<span class="task-status-badge pts-5">+5 б.</span>`;
+          else badgeHtml = `<span class="task-status-badge pts-0">0 б.</span>`;
+        } else if (p.attempts === 1) {
+          badgeHtml = `<span class="task-status-badge retry">Спроба 2 з 2</span>`;
+        }
+
+        const sentenceFilled = formatSentenceWithBlank(
+          q.sentence,
+          p.done ? { done: true, chosenCorrect: p.points > 0 } : null,
+          p.points > 0 ? p.lastInput : q.displayAnswer.split(' / ')[0]
+        );
+
+        let feedbackHtml = `<div id="fb-${q.id}">`;
+        if (p.done) {
+          if (p.points === 10) {
+            feedbackHtml += `<div class="feedback-msg ok">✨ Точно! +10 балів (з 1-ї спроби).</div>`;
+          } else if (p.points === 5) {
+            feedbackHtml += `<div class="feedback-msg warn">👍 Вірно з 2-ї спроби! +5 балів.</div>`;
+          } else {
+            feedbackHtml += `<div class="feedback-msg err">0 балів. Правильно: «${escapeHtml(q.displayAnswer)}».</div>`;
+          }
+        } else if (p.attempts === 1) {
+          feedbackHtml += `<div class="feedback-msg warn">Перевір форму Past Simple і спробуй ще раз (залишилась 1 спроба на +5 б.).</div>`;
+        }
+        feedbackHtml += `</div>`;
+
+        const disabledAttr = p.done ? 'disabled' : '';
+        card.innerHTML = `
+          <div class="task-head">
+            <span class="task-num">${index + 1} / 8</span>
+            ${badgeHtml}
+          </div>
+          <p class="prompt-text">
+            ${sentenceFilled}
+            <span class="cue-pill">(${escapeHtml(q.cue)})</span>
+          </p>
+          <form class="write-form" onsubmit="handleWriteSubmit(event, '${q.id}')">
+            <div class="field-group">
+              <label class="field-label" for="input-${q.id}">Твоя відповідь англійською:</label>
+              <input
+                type="text"
+                id="input-${q.id}"
+                class="text-input"
+                value="${escapeHtml(p.lastInput || '')}"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                ${disabledAttr}
+              >
+            </div>
+            <button type="submit" class="btn btn-primary" ${disabledAttr}>Перевірити</button>
+          </form>
+          ${feedbackHtml}
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function handleWriteSubmit(event, qId) {
+      if (event) event.preventDefault();
+      const q = EX4_DATA.find(function (item) { return item.id === qId; });
+      if (!q) return;
+
+      const inputEl = document.getElementById(`input-${qId}`);
+      if (!inputEl) return;
+
+      const prev = appState.writeProgress[qId] || {
+        attempts: 0,
+        done: false,
+        points: 0,
+        lastInput: ''
+      };
+      if (prev.done) return;
+
+      const normalized = normalizeAnswer(inputEl.value);
+      if (!normalized) {
+        const fb = document.getElementById(`fb-${qId}`);
+        if (fb) {
+          fb.innerHTML = `<div class="feedback-msg warn">Спочатку впиши слово або форму дієслова в поле.</div>`;
+        }
+        inputEl.focus();
+        return;
+      }
+
+      const nextAttempts = prev.attempts + 1;
+      const isMatch = q.answers.some(function (ans) {
+        return normalizeAnswer(ans) === normalized;
+      });
+
+      if (isMatch) {
+        const pts = nextAttempts === 1 ? 10 : 5;
+        appState.writeProgress[qId] = {
+          attempts: nextAttempts,
+          done: true,
+          points: pts,
+          lastInput: inputEl.value.trim()
+        };
+      } else if (nextAttempts >= 2) {
+        appState.writeProgress[qId] = {
+          attempts: nextAttempts,
+          done: true,
+          points: 0,
+          lastInput: inputEl.value.trim()
+        };
+      } else {
+        appState.writeProgress[qId] = {
+          attempts: nextAttempts,
+          done: false,
+          points: 0,
+          lastInput: inputEl.value.trim()
+        };
+      }
+
+      renderEx4();
+      updateHud(isMatch);
+      saveState();
+      if (!isMatch && nextAttempts === 1) {
+        const refocused = document.getElementById(`input-${qId}`);
+        if (refocused) refocused.focus();
+      }
+    }
+
+    // =========================================================================
+    // RENDERING & INTERACTIONS: BONUS (REAL-LIFE SPEAKING)
+    // =========================================================================
+
+    function renderBonus() {
+      const grid = document.getElementById('grid-5');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      BONUS_DATA.forEach(function (b, index) {
+        const bp = appState.bonusProgress[b.id] || { done: false, note: '' };
+
+        const card = document.createElement('article');
+        card.className = 'task-card';
+        card.id = `card-${b.id}`;
+
+        const hintsHtml = b.hints.map(function (h) {
+          return `<span class="hint-chip">${escapeHtml(h)}</span>`;
+        }).join('');
+
+        const doneBadge = bp.done
+          ? `<span class="task-status-badge pts-10">Проговорено ✓</span>`
+          : `<span class="task-num">Без балів</span>`;
+
+        card.innerHTML = `
+          <div class="task-head">
+            <span class="task-num">Ситуація ${index + 1} / 4</span>
+            ${doneBadge}
+          </div>
+          <p class="prompt-text">${escapeHtml(b.title)}</p>
+          <p class="section-desc">${escapeHtml(b.prompt)}</p>
+          <div class="bonus-hints" aria-label="Слова-підказки">
+            ${hintsHtml}
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="note-${b.id}">Чернетка речень англійською (необов'язково):</label>
+            <textarea
+              id="note-${b.id}"
+              class="bonus-textarea"
+              oninput="handleBonusNote('${b.id}', this.value)"
+            >${escapeHtml(bp.note || '')}</textarea>
+          </div>
+          <button
+            type="button"
+            class="btn bonus-done-btn ${bp.done ? 'is-done' : ''}"
+            onclick="toggleBonusDone('${b.id}')"
+          >
+            ${bp.done ? 'Проговорено ✓' : 'Позначити як проговорено'}
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function handleBonusNote(bonusId, val) {
+      const prev = appState.bonusProgress[bonusId] || { done: false, note: '' };
+      appState.bonusProgress[bonusId] = {
+        done: prev.done,
+        note: String(val)
+      };
+      saveState();
+    }
+
+    function toggleBonusDone(bonusId) {
+      const prev = appState.bonusProgress[bonusId] || { done: false, note: '' };
+      appState.bonusProgress[bonusId] = {
+        done: !prev.done,
+        note: prev.note
+      };
+      renderBonus();
+      updateHud(false);
+      saveState();
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+
+    function renderAllExercises() {
+      renderMcqGrid('grid-1', EX1_DATA, 'sentence');
+      renderMcqGrid('grid-2', EX2_DATA, 'dialogue');
+      renderMcqGrid('grid-3', EX3_DATA, 'grammar');
+      renderEx4();
+      renderBonus();
+    }
+
+    async function initApp() {
+      await loadState();
+      renderAllExercises();
+
+      const tab = (appState.activeTab >= 1 && appState.activeTab <= 5) ? appState.activeTab : 1;
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`tab-btn-${i}`);
+        const panel = document.getElementById(`panel-${i}`);
+        const isActive = i === tab;
+        if (btn) {
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+        if (panel) {
+          panel.classList.toggle('hidden', !isActive);
+        }
+      }
+
+      updateHud(false);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
